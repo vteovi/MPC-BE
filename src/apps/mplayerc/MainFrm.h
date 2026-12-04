@@ -961,6 +961,8 @@ public:
 	afx_msg void OnUpdateFileSaveThumbnails(CCmdUI* pCmdUI);
 	afx_msg void OnFileLoadSubtitle();
 	afx_msg void OnUpdateFileLoadSubtitle(CCmdUI* pCmdUI);
+	afx_msg void OnFileDownloadSubtitle();
+	afx_msg void OnUpdateFileDownloadSubtitle(CCmdUI* pCmdUI);
 	afx_msg void OnFileSaveSubtitle();
 	afx_msg void OnUpdateFileSaveSubtitle(CCmdUI* pCmdUI);
 	afx_msg void OnFileLoadAudio();

@@ -1283,6 +1283,24 @@ BEGIN
     ICON            "",IDC_UPDATE_ICON,6,8,21,20,SS_CENTERIMAGE
 END
 
+IDD_SUBTITLE_SEARCH DIALOGEX 0, 0, 348, 236
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Download subtitles"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    LTEXT           "&Movie name:",IDC_STATIC_SUB_MOVIE,8,11,46,8
+    EDITTEXT        IDC_EDIT_SUB_QUERY,58,9,200,13,ES_AUTOHSCROLL
+    PUSHBUTTON      "&Search",IDC_BUTTON_SUB_SEARCH,264,9,76,14
+    LTEXT           "&Language:",IDC_STATIC_SUB_LANG,8,31,46,8
+    COMBOBOX        IDC_COMBO_SUB_LANG,58,29,110,120,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "",IDC_STATIC_SUB_STATUS,174,31,166,8
+    LTEXT           "Subtitle &source:",IDC_STATIC_SUB_SOURCE,8,51,46,8
+    COMBOBOX        IDC_COMBO_SUB_SOURCE,58,49,200,120,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_LIST_SUB_RESULTS,"SysListView32",LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP,8,66,332,144
+    DEFPUSHBUTTON   "&Download and load",IDOK,190,216,84,14
+    PUSHBUTTON      "Close",IDCANCEL,278,216,62,14
+END
+
 IDD_ITEMPROPERTIES_DIALOG DIALOGEX 0, 0, 238, 100
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
@@ -1669,6 +1687,7 @@ BEGIN
         MENUITEM "Зберегти м&ініатюри...",      ID_FILE_SAVE_THUMBNAILS
         MENUITEM SEPARATOR
         MENUITEM "Відкрити су&бтитри...",   ID_FILE_LOAD_SUBTITLE
+        MENUITEM "&Download subtitles...", ID_FILE_DOWNLOAD_SUBTITLE
         MENUITEM "Збере&гти субтитри...",   ID_FILE_SAVE_SUBTITLE
         MENUITEM SEPARATOR
         MENUITEM "В&ластивості",                ID_FILE_PROPERTIES
@@ -1810,6 +1829,7 @@ BEGIN
             MENUITEM "Зберегти м&ініатюри...",      ID_FILE_SAVE_THUMBNAILS
             MENUITEM SEPARATOR
             MENUITEM "Відкрити су&бтитри...",   ID_FILE_LOAD_SUBTITLE
+            MENUITEM "&Download subtitles...", ID_FILE_DOWNLOAD_SUBTITLE
             MENUITEM "Збере&гти субтитри...",   ID_FILE_SAVE_SUBTITLE
             MENUITEM SEPARATOR
             MENUITEM "В&ластивості",                ID_FILE_PROPERTIES
@@ -1941,6 +1961,7 @@ BEGIN
             MENUITEM "Зберегти м&ініатюри...",      ID_FILE_SAVE_THUMBNAILS
             MENUITEM SEPARATOR
             MENUITEM "Відкрити су&бтитри...",   ID_FILE_LOAD_SUBTITLE
+            MENUITEM "&Download subtitles...", ID_FILE_DOWNLOAD_SUBTITLE
             MENUITEM "Збере&гти субтитри...",   ID_FILE_SAVE_SUBTITLE
             MENUITEM SEPARATOR
             MENUITEM "В&ластивості",                ID_FILE_PROPERTIES
@@ -2634,6 +2655,31 @@ BEGIN
     IDS_PPAGE_OUTPUT_SURF_2D "2D поверхні"
     IDS_PPAGE_OUTPUT_SURF_3D "3D поверхні (рекомендовано)"
     IDS_DOWNLOAD_SUBS       "Завантажити субтитри"
+    IDS_SUBSEARCH_LABEL_MOVIE     "&Movie name:"
+    IDS_SUBSEARCH_LABEL_LANG      "&Language:"
+    IDS_SUBSEARCH_LABEL_SOURCE    "Subtitle &source:"
+    IDS_SUBSEARCH_BTN_SEARCH      "&Search"
+    IDS_SUBSEARCH_BTN_DOWNLOAD    "&Download and load"
+    IDS_SUBSEARCH_BTN_CLOSE       "Close"
+    IDS_SUBSEARCH_HINT            "Enter a movie name and press Search."
+    IDS_SUBSEARCH_SEARCHING       "Searching for subtitles..."
+    IDS_SUBSEARCH_FOUND           "%d subtitle(s) found. Double-click one to download it."
+    IDS_SUBSEARCH_PARTIAL         "(the movie hash search failed)"
+    IDS_SUBSEARCH_NOTFOUND        "No subtitles found. Try another movie name or language."
+    IDS_SUBSEARCH_FAILED          "Subtitle search failed: %s"
+    IDS_SUBSEARCH_DOWNLOADING     "Downloading the subtitle..."
+    IDS_SUBSEARCH_DLFAILED        "Failed to download the subtitle: %s"
+    IDS_SUBSEARCH_OVERWRITE       "The file already exists:\n\n%s\n\nDo you want to overwrite it?"
+    IDS_SUBSEARCH_SAVEFAILED      "Failed to save the subtitle to:\n\n%s"
+    IDS_SUBSEARCH_SELECT          "Select a subtitle in the list first."
+    IDS_SUBSEARCH_EMPTYQUERY      "Enter a movie name to search for."
+    IDS_SUBSEARCH_COL_LANG        "Language"
+    IDS_SUBSEARCH_COL_NAME        "Release / file name"
+    IDS_SUBSEARCH_COL_DL          "Downloads"
+    IDS_SUBSEARCH_COL_RATING      "Rating"
+    IDS_SUBSEARCH_COL_FORMAT      "Format"
+    IDS_SUBSEARCH_COL_DURATION    "Duration"
+    IDS_SUBSEARCH_COL_NOTE        "Note"
     IDS_CM_INPUT_AUTO       "Автовизначення"
     IDS_CM_AMBIENTLIGHT_BRIGHT "Яскраво (2.2 Гамма)"
     IDS_CM_AMBIENTLIGHT_DIM "Тьмяно (2.35 Гамма)"

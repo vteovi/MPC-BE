@@ -1283,6 +1283,24 @@ BEGIN
     ICON            "",IDC_UPDATE_ICON,6,8,21,20,SS_CENTERIMAGE
 END
 
+IDD_SUBTITLE_SEARCH DIALOGEX 0, 0, 348, 236
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Download subtitles"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    LTEXT           "&Movie name:",IDC_STATIC_SUB_MOVIE,8,11,46,8
+    EDITTEXT        IDC_EDIT_SUB_QUERY,58,9,200,13,ES_AUTOHSCROLL
+    PUSHBUTTON      "&Search",IDC_BUTTON_SUB_SEARCH,264,9,76,14
+    LTEXT           "&Language:",IDC_STATIC_SUB_LANG,8,31,46,8
+    COMBOBOX        IDC_COMBO_SUB_LANG,58,29,110,120,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "",IDC_STATIC_SUB_STATUS,174,31,166,8
+    LTEXT           "Subtitle &source:",IDC_STATIC_SUB_SOURCE,8,51,46,8
+    COMBOBOX        IDC_COMBO_SUB_SOURCE,58,49,200,120,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_LIST_SUB_RESULTS,"SysListView32",LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP,8,66,332,144
+    DEFPUSHBUTTON   "&Download and load",IDOK,190,216,84,14
+    PUSHBUTTON      "Close",IDCANCEL,278,216,62,14
+END
+
 IDD_ITEMPROPERTIES_DIALOG DIALOGEX 0, 0, 238, 100
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
@@ -1667,6 +1685,7 @@ BEGIN
         MENUITEM "儲存縮圖(&T)...",                     ID_FILE_SAVE_THUMBNAILS
         MENUITEM SEPARATOR
         MENUITEM "載入字幕(&L)...",           ID_FILE_LOAD_SUBTITLE
+        MENUITEM "線上搜尋字幕(&D)...", ID_FILE_DOWNLOAD_SUBTITLE
         MENUITEM "儲存字幕(&U)...",               ID_FILE_SAVE_SUBTITLE
         MENUITEM SEPARATOR
         MENUITEM "內容(&R)",                      ID_FILE_PROPERTIES
@@ -1808,6 +1827,7 @@ BEGIN
             MENUITEM "儲存縮圖(&T)...",                     ID_FILE_SAVE_THUMBNAILS
             MENUITEM SEPARATOR
             MENUITEM "載入字幕(&L)...",           ID_FILE_LOAD_SUBTITLE
+            MENUITEM "線上搜尋字幕(&D)...", ID_FILE_DOWNLOAD_SUBTITLE
             MENUITEM "儲存字幕(&U)...",               ID_FILE_SAVE_SUBTITLE
             MENUITEM SEPARATOR
             MENUITEM "內容(&R)",                      ID_FILE_PROPERTIES
@@ -1939,6 +1959,7 @@ BEGIN
             MENUITEM "儲存縮圖(&T)...",                     ID_FILE_SAVE_THUMBNAILS
             MENUITEM SEPARATOR
             MENUITEM "載入字幕(&L)...",           ID_FILE_LOAD_SUBTITLE
+            MENUITEM "線上搜尋字幕(&D)...", ID_FILE_DOWNLOAD_SUBTITLE
             MENUITEM "儲存字幕(&U)...",               ID_FILE_SAVE_SUBTITLE
             MENUITEM SEPARATOR
             MENUITEM "內容(&R)",                      ID_FILE_PROPERTIES
@@ -2632,6 +2653,31 @@ BEGIN
     IDS_PPAGE_OUTPUT_SURF_2D "2D 繪圖頁"
     IDS_PPAGE_OUTPUT_SURF_3D "3D 繪圖頁（建議）"
     IDS_DOWNLOAD_SUBS       "下載字幕"
+    IDS_SUBSEARCH_LABEL_MOVIE     "影片名稱(&M)："
+    IDS_SUBSEARCH_LABEL_LANG      "語言(&L)："
+    IDS_SUBSEARCH_LABEL_SOURCE    "字幕來源(&U)："
+    IDS_SUBSEARCH_BTN_SEARCH      "搜尋(&S)"
+    IDS_SUBSEARCH_BTN_DOWNLOAD    "下載並載入(&D)"
+    IDS_SUBSEARCH_BTN_CLOSE       "關閉"
+    IDS_SUBSEARCH_HINT            "輸入影片名稱後按「搜尋」。"
+    IDS_SUBSEARCH_SEARCHING       "正在搜尋字幕..."
+    IDS_SUBSEARCH_FOUND           "找到 %d 條字幕，按兩下即可下載。"
+    IDS_SUBSEARCH_PARTIAL         "(影片雜湊搜尋失敗)"
+    IDS_SUBSEARCH_NOTFOUND        "找不到字幕，請換個影片名稱或語言再試。"
+    IDS_SUBSEARCH_FAILED          "字幕搜尋失敗：%s"
+    IDS_SUBSEARCH_DOWNLOADING     "正在下載字幕..."
+    IDS_SUBSEARCH_DLFAILED        "字幕下載失敗：%s"
+    IDS_SUBSEARCH_OVERWRITE       "檔案已存在：\n\n%s\n\n是否覆寫？"
+    IDS_SUBSEARCH_SAVEFAILED      "無法儲存字幕到：\n\n%s"
+    IDS_SUBSEARCH_SELECT          "請先在清單中選擇一條字幕。"
+    IDS_SUBSEARCH_EMPTYQUERY      "請輸入要搜尋的影片名稱。"
+    IDS_SUBSEARCH_COL_LANG        "語言"
+    IDS_SUBSEARCH_COL_NAME        "發行版本 / 檔案名稱"
+    IDS_SUBSEARCH_COL_DL          "下載次數"
+    IDS_SUBSEARCH_COL_RATING      "評分"
+    IDS_SUBSEARCH_COL_FORMAT      "格式"
+    IDS_SUBSEARCH_COL_DURATION    "長度"
+    IDS_SUBSEARCH_COL_NOTE        "備註"
     IDS_CM_INPUT_AUTO       "自動偵測"
     IDS_CM_AMBIENTLIGHT_BRIGHT "明亮 (2.2 Gamma)"
     IDS_CM_AMBIENTLIGHT_DIM "微暗 (2.35 Gamma)"

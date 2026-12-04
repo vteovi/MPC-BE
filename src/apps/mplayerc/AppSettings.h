@@ -699,6 +699,8 @@ public:
 	bool			fUseSybresync;
 	int				iSubtitleDefaultCodePage;
 	bool			bSubtitleAutoDetectCodePage;
+	CString			strSubSearchLanguage;	// online subtitle search, language id ("all", "chi", ...)
+	CString			strSubSearchProvider;	// online subtitle search, subtitle library ("xunlei", "opensubtitles")
 
 	// Subtitles - Rendering
 	bool			fOverridePlacement;

@@ -46,6 +46,7 @@
 #include "FullscreenWnd.h"
 #include "TunerScanDlg.h"
 #include "UpdateChecker.h"
+#include "SubtitleSearchDlg.h"
 
 #include <ExtLib/BaseClasses/mtype.h>
 #include <Mpconfig.h>
@@ -273,6 +274,8 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_THUMBNAILS, OnUpdateFileSaveThumbnails)
 	ON_COMMAND(ID_FILE_LOAD_SUBTITLE, OnFileLoadSubtitle)
 	ON_UPDATE_COMMAND_UI(ID_FILE_LOAD_SUBTITLE, OnUpdateFileLoadSubtitle)
+	ON_COMMAND(ID_FILE_DOWNLOAD_SUBTITLE, OnFileDownloadSubtitle)
+	ON_UPDATE_COMMAND_UI(ID_FILE_DOWNLOAD_SUBTITLE, OnUpdateFileDownloadSubtitle)
 	ON_COMMAND(ID_FILE_SAVE_SUBTITLE, OnFileSaveSubtitle)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_SUBTITLE, OnUpdateFileSaveSubtitle)
 	ON_COMMAND(ID_FILE_LOAD_AUDIO, OnFileLoadAudio)
@@ -6884,6 +6887,73 @@ void CMainFrame::OnUpdateFileSaveThumbnails(CCmdUI* pCmdUI)
 			pCmdUI->Enable(FALSE);
 		}
 	}
+}
+
+void CMainFrame::OnFileDownloadSubtitle()
+{
+	if (!CanShowDialog()) {
+		return;
+	}
+	if (!m_pCAP) {
+		AfxMessageBox(ResStr(IDS_MAINFRM_60)+
+					  ResStr(IDS_MAINFRM_61)+
+					  ResStr(IDS_MAINFRM_64)
+					  , MB_OK);
+		return;
+	}
+
+	// the subtitle is saved next to the video file and named after it,
+	// for network streams there is no such place, so the temp folder is used
+	CStringW videoPath;
+	bool bLocalFile = false;
+	if (GetPlaybackMode() == PM_FILE) {
+		const CStringW curFile = GetCurFileName();
+		if (!curFile.IsEmpty() && !::PathIsURLW(curFile) && ::PathFileExistsW(curFile)) {
+			videoPath = curFile;
+			bLocalFile = true;
+		}
+	}
+
+	// the duration allows the subtitle library to pick subtitles made for this
+	// very release, it is passed to the search in milliseconds
+	UINT64 durationMs = 0;
+	{
+		const REFERENCE_TIME duration = GetDur();
+		if (duration > 0) {
+			durationMs = (UINT64)(duration / 10000);
+		}
+	}
+
+	CSubtitleSearchDlg dlg(videoPath, bLocalFile, durationMs, this);
+	if (dlg.DoModal() != IDOK) {
+		return;
+	}
+
+	const CStringW path = dlg.GetSavedPath();
+	if (path.IsEmpty()) {
+		return;
+	}
+
+	ISubStream* pSubStream = nullptr;
+	if (LoadSubtitle(path, &pSubStream, false)) {
+		SetSubtitle(pSubStream); // the subtitle at the insert position according to LoadSubtitle()
+		AddSubtitlePathsAddons(path.GetString());
+		SetToolBarSubtitleButton();
+
+		SendStatusMessage(GetFileName(path) + ResStr(IDS_MAINFRM_47), 3000);
+	} else {
+		// the file is already saved next to the video, but it cannot be displayed
+		// with the current renderer settings
+		AfxMessageBox(ResStr(IDS_MAINFRM_60)+
+					  ResStr(IDS_MAINFRM_61)+
+					  ResStr(IDS_MAINFRM_64)
+					  , MB_OK);
+	}
+}
+
+void CMainFrame::OnUpdateFileDownloadSubtitle(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable(m_pCAP && !m_bAudioOnly && GetPlaybackMode() != PM_DVD);
 }
 
 void CMainFrame::OnFileLoadSubtitle()

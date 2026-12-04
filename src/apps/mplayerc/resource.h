@@ -124,6 +124,7 @@
 #define ID_FILE_SAVE_THUMBNAILS         808
 #define ID_FILE_LOAD_SUBTITLE           809
 #define ID_FILE_SAVE_SUBTITLE           810
+#define ID_FILE_DOWNLOAD_SUBTITLE       811
 #define ID_FILE_ISDB_DOWNLOAD           812
 #define ID_FILE_ISDB_SEARCH             813
 #define ID_FILE_PROPERTIES              814
@@ -594,6 +595,7 @@
 #define IDD_PLAYLISTNAME                10034
 #define IDD_ADDCOMMAND_DLG              10035
 #define IDD_HISTORY                     10036
+#define IDD_SUBTITLE_SEARCH             10037
 // page for options
 #define IDD_PPAGEPLAYER                 10101
 #define IDD_PPAGEFORMATS                10102
@@ -853,6 +855,16 @@
 #define IDC_RESTORERESCHECK             10872
 #define IDC_CHECK_WIN7                  10873
 #define IDC_CHECK_DARKDIALOGS           10874
+// online subtitle search
+#define IDC_EDIT_SUB_QUERY              10875
+#define IDC_COMBO_SUB_LANG              10876
+#define IDC_BUTTON_SUB_SEARCH           10877
+#define IDC_LIST_SUB_RESULTS            10878
+#define IDC_STATIC_SUB_STATUS           10879
+#define IDC_STATIC_SUB_MOVIE            10880
+#define IDC_STATIC_SUB_LANG             10881
+#define IDC_STATIC_SUB_SOURCE           10882
+#define IDC_COMBO_SUB_SOURCE            10883
 //
 // 11000...13999 are reserved
 //
@@ -1804,6 +1816,31 @@
 #define IDS_CM_INTENT_SATURATION        42027
 #define IDS_CM_INTENT_ABSOLUTECM        42028
 #define IDS_WEBUI_DISABLED_PREVIEW_MSG  42029
+#define IDS_SUBSEARCH_LABEL_MOVIE       42030
+#define IDS_SUBSEARCH_LABEL_LANG        42031
+#define IDS_SUBSEARCH_BTN_SEARCH        42032
+#define IDS_SUBSEARCH_BTN_DOWNLOAD      42033
+#define IDS_SUBSEARCH_BTN_CLOSE         42034
+#define IDS_SUBSEARCH_HINT              42035
+#define IDS_SUBSEARCH_SEARCHING         42036
+#define IDS_SUBSEARCH_FOUND             42037
+#define IDS_SUBSEARCH_PARTIAL           42038
+#define IDS_SUBSEARCH_NOTFOUND          42039
+#define IDS_SUBSEARCH_FAILED            42040
+#define IDS_SUBSEARCH_DOWNLOADING       42041
+#define IDS_SUBSEARCH_DLFAILED          42042
+#define IDS_SUBSEARCH_OVERWRITE         42043
+#define IDS_SUBSEARCH_SAVEFAILED        42044
+#define IDS_SUBSEARCH_SELECT            42045
+#define IDS_SUBSEARCH_EMPTYQUERY        42046
+#define IDS_SUBSEARCH_COL_LANG          42047
+#define IDS_SUBSEARCH_COL_NAME          42048
+#define IDS_SUBSEARCH_COL_DL            42049
+#define IDS_SUBSEARCH_COL_RATING        42050
+#define IDS_SUBSEARCH_COL_FORMAT        42051
+#define IDS_SUBSEARCH_LABEL_SOURCE      42052
+#define IDS_SUBSEARCH_COL_DURATION      42053
+#define IDS_SUBSEARCH_COL_NOTE          42054
 #define IDS_NAVIGATE_SUBTITLES          43000
 #define IDS_NAVIGATE_AUDIO              43001
 #define IDS_AG_STEP                     43004

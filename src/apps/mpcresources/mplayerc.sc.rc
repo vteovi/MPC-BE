@@ -1283,6 +1283,24 @@ BEGIN
     ICON            "",IDC_UPDATE_ICON,6,8,21,20,SS_CENTERIMAGE
 END
 
+IDD_SUBTITLE_SEARCH DIALOGEX 0, 0, 348, 236
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Download subtitles"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    LTEXT           "&Movie name:",IDC_STATIC_SUB_MOVIE,8,11,46,8
+    EDITTEXT        IDC_EDIT_SUB_QUERY,58,9,200,13,ES_AUTOHSCROLL
+    PUSHBUTTON      "&Search",IDC_BUTTON_SUB_SEARCH,264,9,76,14
+    LTEXT           "&Language:",IDC_STATIC_SUB_LANG,8,31,46,8
+    COMBOBOX        IDC_COMBO_SUB_LANG,58,29,110,120,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "",IDC_STATIC_SUB_STATUS,174,31,166,8
+    LTEXT           "Subtitle &source:",IDC_STATIC_SUB_SOURCE,8,51,46,8
+    COMBOBOX        IDC_COMBO_SUB_SOURCE,58,49,200,120,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_LIST_SUB_RESULTS,"SysListView32",LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP,8,66,332,144
+    DEFPUSHBUTTON   "&Download and load",IDOK,190,216,84,14
+    PUSHBUTTON      "Close",IDCANCEL,278,216,62,14
+END
+
 IDD_ITEMPROPERTIES_DIALOG DIALOGEX 0, 0, 238, 100
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
@@ -1667,6 +1685,7 @@ BEGIN
         MENUITEM "保存缩略图(&T)...",                    ID_FILE_SAVE_THUMBNAILS
         MENUITEM SEPARATOR
         MENUITEM "载入字幕(&L)...",           ID_FILE_LOAD_SUBTITLE
+        MENUITEM "在线搜索字幕(&D)...", ID_FILE_DOWNLOAD_SUBTITLE
         MENUITEM "保存字幕(&U)...",               ID_FILE_SAVE_SUBTITLE
         MENUITEM SEPARATOR
         MENUITEM "属性(&R)",                      ID_FILE_PROPERTIES
@@ -1808,6 +1827,7 @@ BEGIN
             MENUITEM "保存缩略图(&T)...",                    ID_FILE_SAVE_THUMBNAILS
             MENUITEM SEPARATOR
             MENUITEM "载入字幕(&L)...",           ID_FILE_LOAD_SUBTITLE
+            MENUITEM "在线搜索字幕(&D)...", ID_FILE_DOWNLOAD_SUBTITLE
             MENUITEM "保存字幕(&U)...",               ID_FILE_SAVE_SUBTITLE
             MENUITEM SEPARATOR
             MENUITEM "属性(&R)...",                   ID_FILE_PROPERTIES
@@ -1939,6 +1959,7 @@ BEGIN
             MENUITEM "保存缩略图(&T)...",                    ID_FILE_SAVE_THUMBNAILS
             MENUITEM SEPARATOR
             MENUITEM "载入字幕(&L)...",           ID_FILE_LOAD_SUBTITLE
+            MENUITEM "在线搜索字幕(&D)...", ID_FILE_DOWNLOAD_SUBTITLE
             MENUITEM "保存字幕(&U)...",               ID_FILE_SAVE_SUBTITLE
             MENUITEM SEPARATOR
             MENUITEM "属性(&R)",                      ID_FILE_PROPERTIES
@@ -2632,6 +2653,31 @@ BEGIN
     IDS_PPAGE_OUTPUT_SURF_2D "2D 表面"
     IDS_PPAGE_OUTPUT_SURF_3D "3D 表面 (推荐)"
     IDS_DOWNLOAD_SUBS       "下载字幕"
+    IDS_SUBSEARCH_LABEL_MOVIE     "影片名称(&M)："
+    IDS_SUBSEARCH_LABEL_LANG      "语言(&L)："
+    IDS_SUBSEARCH_LABEL_SOURCE    "字幕源(&U)："
+    IDS_SUBSEARCH_BTN_SEARCH      "搜索(&S)"
+    IDS_SUBSEARCH_BTN_DOWNLOAD    "下载并加载(&D)"
+    IDS_SUBSEARCH_BTN_CLOSE       "关闭"
+    IDS_SUBSEARCH_HINT            "输入影片名称后点击“搜索”。"
+    IDS_SUBSEARCH_SEARCHING       "正在搜索字幕..."
+    IDS_SUBSEARCH_FOUND           "找到 %d 条字幕，双击即可下载。"
+    IDS_SUBSEARCH_PARTIAL         "(影片哈希搜索失败)"
+    IDS_SUBSEARCH_NOTFOUND        "未找到字幕，请换个影片名称或语言再试。"
+    IDS_SUBSEARCH_FAILED          "字幕搜索失败：%s"
+    IDS_SUBSEARCH_DOWNLOADING     "正在下载字幕..."
+    IDS_SUBSEARCH_DLFAILED        "字幕下载失败：%s"
+    IDS_SUBSEARCH_OVERWRITE       "文件已存在：\n\n%s\n\n是否覆盖？"
+    IDS_SUBSEARCH_SAVEFAILED      "无法保存字幕到：\n\n%s"
+    IDS_SUBSEARCH_SELECT          "请先在列表中选择一条字幕。"
+    IDS_SUBSEARCH_EMPTYQUERY      "请输入要搜索的影片名称。"
+    IDS_SUBSEARCH_COL_LANG        "语言"
+    IDS_SUBSEARCH_COL_NAME        "发布版本 / 文件名"
+    IDS_SUBSEARCH_COL_DL          "下载次数"
+    IDS_SUBSEARCH_COL_RATING      "评分"
+    IDS_SUBSEARCH_COL_FORMAT      "格式"
+    IDS_SUBSEARCH_COL_DURATION    "时长"
+    IDS_SUBSEARCH_COL_NOTE        "备注"
     IDS_CM_INPUT_AUTO       "自动检测"
     IDS_CM_AMBIENTLIGHT_BRIGHT "明亮 (2.2 Gamma)"
     IDS_CM_AMBIENTLIGHT_DIM "昏暗 (2.35 Gamma)"
